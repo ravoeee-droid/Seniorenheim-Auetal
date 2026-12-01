@@ -16,7 +16,7 @@ $('growthLogin').onsubmit=async e=>{e.preventDefault();const b=e.target.querySel
 $('growthLogout').onclick=async()=>{try{await api('/api/admin/logout','POST',{});lock('Du bist abgemeldet.')}catch{alert('Abmeldung fehlgeschlagen. Bitte erneut versuchen.')}};
 addEventListener('auetal:applicants-updated',refresh);
 document.addEventListener('auetal:session-expired',()=>lock('Bitte melde dich erneut an.'));
-addEventListener('hashchange',()=>{if(!active)return;const v=location.hash.slice(1);if(['team-surveys','team-profiles','team-stories'].includes(v)){const current=document.querySelector('.sidebar [data-view].active')?.dataset.view;if(current!==v)showView(v)}else if($('growthTeamView').classList.contains('active'))showView('overview')});
+addEventListener('hashchange',()=>{if(!active)return;const v=location.hash.slice(1);const allowed=['overview','recruiting','jobs','reputation','modules','team-surveys','team-profiles','team-stories'];if(allowed.includes(v)){const current=document.querySelector('.mobile-nav [data-view].active')?.dataset.view;if(current!==v)showView(v)}});
 addEventListener('auetal:growth-view',()=>{if(active&&($('overview').classList.contains('active')||$('recruiting').classList.contains('active')))refresh()});
 (async()=>{try{const s=await api('/api/admin/login');if(s.authenticated)unlock();else lock(s.configured?'Bitte melde dich an.':'Der sichere Zugang ist noch nicht konfiguriert.')}catch{lock('Verbindung nicht verfügbar. Bitte Seite neu laden.')}})();
 })();
