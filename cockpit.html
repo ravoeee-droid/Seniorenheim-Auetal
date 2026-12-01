@@ -19,15 +19,7 @@ button,a{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:2
 <aside class="sidebar">
   <div class="brand"><div class="mark">A</div><div><small>Seniorenheim</small><strong>AUETAL</strong></div></div>
   <div class="demo">Growth Cockpit<br><b>Geschützter Arbeitsbereich</b></div>
-  <nav class="nav">
-    <button class="active" data-view="overview"><span>⌂</span>Übersicht</button>
-    <button data-view="recruiting"><span>◎</span>Recruiting</button>
-    <button data-view="patients"><span>＋</span>Patienten & Belegung</button>
-    <button data-view="jobs"><span>▤</span>Stellenportal</button>
-    <button data-view="reputation"><span>★</span>Arbeitgebermarke</button>
-    <button data-view="coach"><span>✦</span>Recruiting Coach</button>
-    <button data-view="roi"><span>↗</span>ROI & Wachstum</button><button data-view="modules"><span>◫</span>Module & Vertrag</button><a href="besetzungssteuerung.html" style="color:#cfc7c8;padding:11px 12px;text-decoration:none;display:block">⚙ Besetzungssteuerung</a><a href="seo-center.html" style="color:#cfc7c8;padding:11px 12px;text-decoration:none;display:block">⌕ SEO & Content</a><a href="angebot-konfigurator.html" style="color:#cfc7c8;padding:11px 12px;text-decoration:none;display:block">€ Angebot kalkulieren</a>
-  <div class="growth-nav-label">MITARBEITER &amp; CONTENT</div><button data-view="team-surveys"><span>▤</span>Umfragen</button><button data-view="team-profiles"><span>♙</span>Mitarbeiterprofile</button><button data-view="team-stories"><span>✎</span>Content-Eingang</button></nav>
+  <nav class="nav"><button class="active" data-view="overview"><span>⌂</span>Übersicht</button><div class="growth-nav-label">KARRIERE &amp; RECRUITING</div><button data-view="recruiting"><span>◎</span>Bewerber</button><button data-view="jobs"><span>▤</span>Karrierewelt &amp; Stellen</button><div class="growth-nav-label">SICHTBARKEIT &amp; TEAM</div><button data-view="reputation"><span>★</span>Google &amp; Social Media</button><button data-view="team-surveys"><span>▤</span>Umfragen</button><button data-view="team-profiles"><span>♙</span>Mitarbeiterprofile</button><button data-view="team-stories"><span>✎</span>Content-Eingang</button><div class="growth-nav-label">ZUSAMMENARBEIT</div><button data-view="modules"><span>◫</span>Leistungen &amp; Erweiterungen</button></nav>
   <div class="sidebar-foot">Powered by <b>Digitale Gewinner</b><br>Konzeptstand · 30.09.2026</div>
 </aside>
 
@@ -36,216 +28,25 @@ button,a{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:2
   <div><h1 id="viewTitle">Geschäftsführer-Cockpit</h1><div class="sub">Seniorenheim Auetal · Echte</div></div>
   <div class="top-actions"><span class="pill">● Geschützter Zugang</span><button id="growthLogout" class="btn soft" type="button">Abmelden</button><div class="avatar">GF</div></div>
 </header>
-<div class="mobile-nav">
-  <button class="active" data-view="overview">Übersicht</button><button data-view="recruiting">Recruiting</button><button data-view="patients">Patienten</button><button data-view="jobs">Jobs</button><button data-view="reputation">Reputation</button><button data-view="coach">Coach</button><button data-view="roi">ROI</button><button data-view="modules">Module</button><button data-view="team-surveys">Umfragen</button><button data-view="team-profiles">Teamprofile</button><button data-view="team-stories">Content</button>
-</div>
+<div class="mobile-nav"><button class="active" data-view="overview">Übersicht</button><button data-view="recruiting">Bewerber</button><button data-view="jobs">Karrierewelt</button><button data-view="reputation">Google & Social</button><button data-view="team-surveys">Umfragen</button><button data-view="team-profiles">Teamprofile</button><button data-view="team-stories">Content</button><button data-view="modules">Leistungen</button></div>
 
 <div class="content"><div class="growth-demo-notice" id="growthDemoNotice" hidden>Konzeptansicht · Beispielwerte und nicht angebundene Funktionen. Keine Live-Zahlen oder Vertragsänderungen.</div>
 <section class="view active" id="overview">
-<div class="hero"><div class="hero-main"><div class="eyebrow">Auetal Growth OS</div><h2>Personal, Auslastung und Arbeitgebermarke in einem System.</h2><p>Dein zentraler Überblick über echte Bewerbungen, Mitarbeiterfeedback und neue Content-Ideen.</p><div class="hero-actions"><button class="btn primary" onclick="showView('recruiting')">Recruiting ansehen</button><button class="btn soft" onclick="showView('team-stories')">Content-Eingang</button></div></div><div class="signal"><small>Systemstatus</small><div class="score" style="font-size:32px" id="growthSignal">–</div><p id="growthSignalText">Daten werden geladen.</p></div></div>
+<div class="hero"><div class="hero-main"><div class="eyebrow">Auetal Growth OS</div><h2>Ihre Karrierewelt, Arbeitgebermarke und Content an einem Ort.</h2><p>Dein zentraler Überblick über echte Bewerbungen, Mitarbeiterfeedback und neue Content-Ideen.</p><div class="hero-actions"><button class="btn primary" onclick="showView('recruiting')">Recruiting ansehen</button><button class="btn soft" onclick="showView('team-stories')">Content-Eingang</button></div></div><div class="signal"><small>Systemstatus</small><div class="score" style="font-size:32px" id="growthSignal">–</div><p id="growthSignalText">Daten werden geladen.</p></div></div>
 <div class="grid"><div class="card metric"><small>Gespeicherte Bewerbungen</small><strong id="gApplicants">–</strong><span class="delta">Live · Bewerberdatenbank</span></div><div class="card metric"><small>Neue Bewerbungen</small><strong id="gNewApplicants">–</strong><span class="delta">Noch nicht kontaktiert</span></div><div class="card metric"><small>Mitarbeiter-Rückmeldungen</small><strong id="gReplies">–</strong><span class="delta">Über alle Sammellinks</span></div><div class="card metric"><small>Neu & ungeprüft</small><strong id="gUnread">–</strong><span class="delta">Content und Feedback</span></div></div>
 <div class="section-head"><div><h3>Dein Arbeitsplatz</h3><p>Alle operativen Bereiche an einem Ort.</p></div></div><div class="grid"><div class="card"><div class="eyebrow">Team</div><h3>Mitarbeiterprofile</h3><p>Gesichter, Spitznamen und persönliche Geschichten sammeln.</p><button class="btn soft" onclick="showView('team-profiles')">Profile öffnen</button></div><div class="card"><div class="eyebrow">Feedback</div><h3>Umfragen</h3><p>Fragen erstellen und Rückmeldungen auswerten.</p><button class="btn soft" onclick="showView('team-surveys')">Umfragen öffnen</button></div><div class="card"><div class="eyebrow">Social Media</div><h3>Content-Eingang</h3><p>Ideen, Fotos und Entwürfe direkt verwalten.</p><button class="btn primary" onclick="showView('team-stories')">Content öffnen</button></div><div class="card"><div class="eyebrow">Arbeitgebermarke</div><h3>Kununu</h3><p>Arbeitgeberprofil aktualisieren und ehrliche Bewertungen anregen.</p><a class="btn soft" href="https://www.kununu.com/de/seniorenheim-auetal/kommentare" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;color:inherit">Profil öffnen</a></div></div>
 </section>
 <section class="view" id="recruiting"><div class="section-head"><div><h3>Recruiting Engine</h3><p>Echte Bewerberdaten aus der geschützten Auetal-Datenbank.</p></div><a class="btn primary" href="admin.html#pipeline" style="color:white;text-decoration:none">Bewerber bearbeiten ↗</a></div><div class="grid"><div class="card metric"><small>Bewerbungen insgesamt</small><strong id="grTotal">–</strong></div><div class="card metric"><small>Neu</small><strong id="grNew">–</strong></div><div class="card metric"><small>Kontakt & Gespräch</small><strong id="grTalk">–</strong></div><div class="card metric"><small>Eingestellt</small><strong id="grHired">–</strong></div></div><div class="section-head"><div><h3>Bewerber-Pipeline</h3><p>Die 50 neuesten Einträge · alle Details und Statusänderungen in der Bewerberverwaltung.</p></div><button type="button" id="growthRefresh" class="btn soft">Aktualisieren</button></div><div class="card table-wrap"><table class="table"><thead><tr><th>Name</th><th>Rolle</th><th>Status</th><th>Quelle</th></tr></thead><tbody id="growthApplicants"></tbody></table><p id="growthRecruitStatus" role="status"></p></div><div class="callout"><b>Werbedaten:</b> Meta-Kampagnenstatistiken sind noch nicht verbunden. Es werden keine geschätzten Ergebnisse als tatsächliche Leistung angezeigt.</div></section>
-<section class="view" id="patients">
-  <div class="section-head"><div><h3>Patienten- & Belegungswachstum</h3><p>Google Ads fängt bestehende Nachfrage ab und führt sie direkt in die Aufnahmepipeline.</p></div></div>
-  <div class="grid">
-    <div class="card metric"><small>Google Ads</small><strong>500 €</strong><span class="delta warn">Monatsbudget Demo</span></div>
-    <div class="card metric"><small>Anfragen</small><strong>18</strong><span class="delta">55,56 € / Anfrage</span></div>
-    <div class="card metric"><small>Qualifiziert</small><strong>9</strong><span class="delta">50 %</span></div>
-    <div class="card metric"><small>Neuaufnahmen</small><strong>3</strong><span class="delta">333 € Ad Cost / Aufnahme</span></div>
-  </div>
-  <div class="twocol" style="margin-top:14px">
-    <div class="card"><b style="font-size:13px">Anfragen nach Suchintention</b><div class="chart"><i style="height:78%"></i><i style="height:55%"></i><i style="height:92%"></i><i style="height:45%"></i><i style="height:67%"></i><i style="height:84%"></i><i style="height:72%"></i></div><div class="legend"><span><b>Top:</b> „Pflegeplatz Echte“</span><span><b>2:</b> „Seniorenheim Kalefeld“</span></div></div>
-    <div class="card tasks">
-      <div class="task"><span class="dot green"></span><div><b>3 freie Kapazitäten aktiv bewerben</b><p>Budget nur auf Leistungs-/Standortseiten mit freier Kapazität lenken.</p></div><time>Live</time></div>
-      <div class="task"><span class="dot"></span><div><b>5 Anfragen nachfassen</b><p>Kein Kontakt innerhalb der letzten 24 Stunden dokumentiert.</p></div><time>Heute</time></div>
-      <div class="task"><span class="dot green"></span><div><b>Call-Tracking aktiv</b><p>Google-Anrufe und Formulare werden einer Kampagne zugeordnet.</p></div><time>OK</time></div>
-    </div>
-  </div>
-</section>
 
-<section class="view" id="jobs">
-  <div class="section-head"><div><h3>Auetal im eigenen Stellenportal</h3><p>Hochwertige Jobseiten statt austauschbarer Stellenanzeigen – mit direkter Kurzbewerbung.</p></div><button class="btn primary">+ Neue Stelle veröffentlichen</button></div>
-  <div class="card job-card"><div><h4>Pflegefachkraft (m/w/d) · Echte</h4><p>Vollzeit / Teilzeit · Seniorenheim Auetal · Kurzbewerbung ohne Lebenslauf</p><div class="mini-kpis"><span><b>284</b> Aufrufe</span><span><b>17</b> Bewerbungsstarts</span><span><b>8</b> Bewerbungen</span><span><b>3</b> qualifiziert</span></div></div><span class="tag">Live</span></div>
-  <div class="card job-card" style="margin-top:10px"><div><h4>Pflegeassistenz (m/w/d) · Echte</h4><p>Flexible Arbeitszeit · Team-Einblicke · Arbeitgeberstory · WhatsApp-Bewerbung</p><div class="mini-kpis"><span><b>196</b> Aufrufe</span><span><b>12</b> Bewerbungsstarts</span><span><b>5</b> Bewerbungen</span><span><b>2</b> qualifiziert</span></div></div><span class="tag">Live</span></div>
-  <div class="callout"><b>Vision:</b> Jede Auetal-Stelle erscheint gleichzeitig in der eigenen Karrierewelt und im zentralen Pflege-Stellenportal. Daraus entsteht langfristig ein eigener Talentpool, der für neue Positionen reaktiviert werden kann.</div>
-</section>
-
-<section class="view" id="reputation">
-  <div class="section-head"><div><h3>Arbeitgeberattraktivität & Reputation</h3><p>Was Bewerber und Angehörige sehen, bevor sie Kontakt aufnehmen.</p></div></div>
-  <div class="grid">
-    <div class="card metric"><small>Reputation Score</small><strong>78 / 100</strong><span class="delta">Ziel 85+</span></div>
-    <div class="card metric"><small>Neue Bewertungen</small><strong>+12</strong><span class="delta">letzte 30 Tage · Demo</span></div>
-    <div class="card metric"><small>Antwortquote</small><strong>92 %</strong><span class="delta">Google Profil</span></div>
-    <div class="card metric"><small>Karrierewelt Score</small><strong>86 / 100</strong><span class="delta">Mobile & Conversion</span></div>
-  </div>
-  <div class="twocol" style="margin-top:14px">
-    <div class="card"><b style="font-size:13px">Employer Brand Bausteine</b><div class="tasks" style="margin-top:14px">
-      <div class="task"><span class="dot green"></span><div><b>Echte Team-Bilder & Arbeitgeberstory</b><p>Authentische Einblicke statt generischer Stock-Kommunikation.</p></div><time>Aktiv</time></div>
-      <div class="task"><span class="dot green"></span><div><b>GF / Führung sichtbar machen</b><p>Vertrauen entsteht vor der Bewerbung – nicht erst im Gespräch.</p></div><time>Aktiv</time></div>
-      <div class="task"><span class="dot"></span><div><b>Mitarbeiterstimmen ausbauen</b><p>3 weitere Kurzinterviews empfohlen.</p></div><time>Nächster Schritt</time></div>
-    </div></div>
-    <div class="card"><b style="font-size:13px">Automatisierter Review-Prozess</b><div class="funnel" style="margin-top:18px">
-      <div class="frow"><span>Anfragen</span><div class="track"><i style="width:100%"></i></div><b>64</b></div>
-      <div class="frow"><span>Geöffnet</span><div class="track"><i style="width:76%"></i></div><b>49</b></div>
-      <div class="frow"><span>Bewertet</span><div class="track"><i style="width:24%"></i></div><b>12</b></div>
-    </div></div>
-  </div>
-</section>
-
-<section class="view" id="modules">
-  <div class="section-head"><div><h3>Module & monatliche Steuerung</h3><p>Der Geschäftsführer behält volle Kontrolle über aktive Leistungen, Budgets und monatliche Kosten.</p></div><a class="btn primary" href="angebot-konfigurator.html" style="text-decoration:none">Komplett neu konfigurieren</a></div>
-  <div class="grid">
-    <div class="card metric"><small>Aktive Module</small><strong id="activeModulesCount">4</strong><span class="delta">monatlich anpassbar</span></div>
-    <div class="card metric"><small>Betreuung / Monat</small><strong id="moduleMonthlyTotal">2.170 €</strong><span class="delta warn">zzgl. Werbebudget</span></div>
-    <div class="card metric"><small>Werbebudget / Monat</small><strong id="moduleAdsTotal">1.000 €</strong><span class="delta warn">Meta + Google</span></div>
-    <div class="card metric"><small>Monatlicher Gesamt-Cashflow</small><strong id="moduleCashTotal">3.170 €</strong><span class="delta">aktuelle Konfiguration</span></div>
-  </div>
-
-  <div class="section-head"><div><h3>Abrechnung</h3><p>Einfach und verständlich: aktuelles Modell plus eine erfolgsabhängige Alternative.</p></div><span class="model-badge" id="billingModelBadge">✓ Monatliche Betreuung</span></div>
-  <div class="card">
-    <div class="billing-models" id="billingModels" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <button class="billing-option active" type="button" data-billing="retainer"><span class="check">✓</span><b>Monatliche Betreuung</b><p>Planbare Betreuung, Cockpit, Recruiting-System und Optimierung. Werbebudget separat.</p><span class="price">Aktuelles Modell</span></button>
-      <button class="billing-option" type="button" data-billing="performance"><span class="check">✓</span><b>Erfolgsabhängige Abrechnung prüfen</b><p>Optional: geringere Grundgebühr plus Vergütung für qualifizierte Bewerber. Erst nach individueller Freigabe.</p><span class="price">Modell vergleichen</span></button>
-    </div>
-    <div class="callout" id="billingExplanation"><b>Aktuell:</b> Monatliche Betreuung. Ein Wechsel ist nur eine Anfrage und wird erst nach gemeinsamer Prüfung verbindlich.</div>
-  </div>
-
-  <div class="section-head"><div><h3>Aktive & verfügbare Module</h3><p>Änderungen hier sind Demo-Self-Service. Im Live-System würden sie als Vertrags-/Serviceänderung bestätigt und protokolliert.</p></div></div>
-  <div class="card table-wrap">
-    <table class="table"><thead><tr><th>Modul</th><th>Status</th><th>Monatlich</th><th>Steuerung</th></tr></thead>
-    <tbody id="moduleTable">
-      <tr data-module-row data-price="290"><td><b>Growth Cockpit & Tracking</b><br><span class="sub">GF-Dashboard, Funnel, ROI, Alerts</span></td><td><span class="tag">Aktiv</span></td><td><b>290 €</b></td><td><button class="btn soft moduleToggle" data-on="1">Pausieren</button></td></tr>
-      <tr data-module-row data-price="190"><td><b>Karrierewelt</b><br><span class="sub">Employer Story, Jobs, Bewerber-Funnel</span></td><td><span class="tag">Aktiv</span></td><td><b>190 €</b></td><td><button class="btn soft moduleToggle" data-on="1">Pausieren</button></td></tr>
-      <tr data-module-row data-price="1500"><td><b>Meta Recruiting</b><br><span class="sub">Creatives, Kampagnen, Optimierung</span></td><td><span class="tag">Aktiv</span></td><td><b>1.500 €</b></td><td><button class="btn soft moduleToggle" data-on="1">Pausieren</button></td></tr>
-      <tr data-module-row data-price="190"><td><b>Stellenportal Premium</b><br><span class="sub">Job-SEO, Talentpool, Premium-Veröffentlichung</span></td><td><span class="tag">Aktiv</span></td><td><b>190 €</b></td><td><button class="btn soft moduleToggle" data-on="1">Pausieren</button></td></tr>
-      <tr data-module-row data-price="750"><td><b>Google Patienten-Ads</b><br><span class="sub">Search Ads, Tracking, Optimierung</span></td><td><span class="tag amber">Verfügbar</span></td><td><b>750 €</b></td><td><button class="btn primary moduleToggle" data-on="0">Aktivieren</button></td></tr>
-      <tr data-module-row data-price="590"><td><b>SEO & Content Engine</b><br><span class="sub">Standortseiten, Ratgeber, Job-SEO</span></td><td><span class="tag amber">Verfügbar</span></td><td><b>590 €</b></td><td><button class="btn primary moduleToggle" data-on="0">Aktivieren</button></td></tr>
-      <tr data-module-row data-price="290"><td><b>Reputation Automation</b><br><span class="sub">Bewertungen, Monitoring, Arbeitgebervertrauen</span></td><td><span class="tag amber">Verfügbar</span></td><td><b>290 €</b></td><td><button class="btn primary moduleToggle" data-on="0">Aktivieren</button></td></tr>
-      <tr data-module-row data-price="1200"><td><b>Active Sourcing</b><br><span class="sub">Direkte Kandidatensuche als Eskalationsstufe</span></td><td><span class="tag amber">Verfügbar</span></td><td><b>1.200 €</b></td><td><button class="btn primary moduleToggle" data-on="0">Aktivieren</button></td></tr>
-    </tbody></table>
-  </div>
-
-  <div class="twocol" style="margin-top:14px">
-    <div class="card">
-      <b style="font-size:13px">Werbebudgets</b>
-      <div class="funnel" style="margin-top:16px">
-        <div class="frow"><span>Meta Ads</span><input id="metaModuleBudget" type="number" value="500" step="100" min="0" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px"><b>€/Monat</b></div>
-        <div class="frow"><span>Google Ads</span><input id="googleModuleBudget" type="number" value="500" step="100" min="0" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px"><b>€/Monat</b></div>
-      </div>
-      <div class="callout"><b>Volle Kontrolle:</b> Budgetänderungen sollen im Live-System zum nächsten vereinbarten Abrechnungs-/Kampagnenzeitpunkt wirksam werden und sauber protokolliert sein.</div>
-    </div>
-    <div class="card">
-      <b style="font-size:13px">Änderungsübersicht</b>
-      <div class="tasks" style="margin-top:14px" id="moduleChangeLog">
-        <div class="task"><span class="dot green"></span><div><b>Keine offenen Änderungen</b><p>Die aktuelle Demo-Konfiguration ist aktiv.</p></div><time>Jetzt</time></div>
-      </div>
-      <div class="callout"><b>Wichtig:</b> Kündigungsfristen, Mindestlaufzeiten, Setup-Leistungen und Erfolgshonorare sollten nicht durch einen einfachen Toggle verschwinden. Das Cockpit zeigt deshalb künftig den frühestmöglichen Änderungszeitpunkt und verlangt eine Bestätigung.</div>
-    </div>
-  </div>
-</section>
-
-<section class="view" id="coach">
-  <div class="section-head"><div><h3>Recruiting Coach</h3><p>Konkrete Hilfen für bessere Bewerbungsgespräche, attraktivere Stellen und höhere Abschlussquoten.</p></div><span class="model-badge">Marktimpulse 2025/26</span></div>
-
-  <div class="grid">
-    <div class="card metric"><small>Top-Wunsch im Gesundheitswesen</small><strong>75 %</strong><span class="delta">flexible Arbeitszeiten</span></div>
-    <div class="card metric"><small>Weiterbildung wichtig</small><strong>68 %</strong><span class="delta">Entwicklung sichtbar machen</span></div>
-    <div class="card metric"><small>Gesundheitsangebote</small><strong>58 %</strong><span class="delta">spürbare Entlastung</span></div>
-    <div class="card metric"><small>Mobilitätszuschuss</small><strong>55 %</strong><span class="delta">direkt im Alltag relevant</span></div>
-  </div>
-
-  <div class="section-head"><div><h3>Was Bewerber aktuell wirklich hören wollen</h3><p>Nicht nur „familiäres Team“ sagen – konkrete Arbeitsbedingungen beweisen.</p></div></div>
-  <div class="twocol">
-    <div class="card">
-      <b style="font-size:13px">Benefit-Prioritäten für Pflegekräfte</b>
-      <div class="tasks" style="margin-top:14px">
-        <div class="task"><span class="dot green"></span><div><b>1. Planbare & flexible Dienstzeiten</b><p>Wunschdienste, verlässliche Dienstpläne, Teilzeitmodelle und möglichst wenig kurzfristiges Einspringen konkret benennen.</p></div><time>Sehr stark</time></div>
-        <div class="task"><span class="dot green"></span><div><b>2. Faire Vergütung + echte Zuschläge</b><p>Grundgehalt, Nacht-/Sonn-/Feiertagszuschläge, Sonderzahlungen und ggf. Einspringprämien transparent machen.</p></div><time>Sehr stark</time></div>
-        <div class="task"><span class="dot green"></span><div><b>3. Weiterbildung & Entwicklung</b><p>Welche Fortbildungen bezahlt werden und welche Entwicklungsschritte realistisch möglich sind.</p></div><time>Stark</time></div>
-        <div class="task"><span class="dot"></span><div><b>4. Gesundheit & Entlastung</b><p>Springerregelung, echte Pausen, Gesundheitsangebote und Maßnahmen gegen dauerhafte Überlastung.</p></div><time>Stark</time></div>
-        <div class="task"><span class="dot"></span><div><b>5. Mobilität & Alltag</b><p>Fahrtkostenzuschuss, Parkplatz, Jobticket oder ähnliche Vorteile sind greifbarer als abstrakte Benefits.</p></div><time>Relevant</time></div>
-      </div>
-      <div class="callout"><b>Marktimpuls:</b> Stepstone nennt für Fachkräfte im Gesundheitswesen flexible Arbeitszeiten (75 %), Weiterbildung (68 %), Gesundheitsangebote (58 %) und Mobilitätszuschuss (55 %) als besonders gefragte Benefits.</div>
-    </div>
-    <div class="card">
-      <b style="font-size:13px">Auetal Benefit-Check</b>
-      <div class="funnel" style="margin-top:16px">
-        <div class="frow"><span>Dienstplan</span><div class="track"><i style="width:72%"></i></div><b>72</b></div>
-        <div class="frow"><span>Vergütung</span><div class="track"><i style="width:64%"></i></div><b>64</b></div>
-        <div class="frow"><span>Weiterbildung</span><div class="track"><i style="width:58%"></i></div><b>58</b></div>
-        <div class="frow"><span>Entlastung</span><div class="track"><i style="width:49%"></i></div><b>49</b></div>
-        <div class="frow"><span>Mobilität</span><div class="track"><i style="width:41%"></i></div><b>41</b></div>
-      </div>
-      <div class="callout"><b>Nächster Hebel:</b> Benefits nicht nur auflisten, sondern nach Zielgruppen-Relevanz priorisieren und mit echten Auetal-Beweisen ergänzen.</div>
-    </div>
-  </div>
-
-  <div class="section-head"><div><h3>Besseres Bewerbungsgespräch</h3><p>Das Gespräch soll dem Kandidaten Sicherheit geben und gleichzeitig die Passung sauber prüfen.</p></div></div>
-  <div class="twocol">
-    <div class="card">
-      <b style="font-size:13px">Empfohlener Gesprächsablauf · 25–35 Minuten</b>
-      <div class="tasks" style="margin-top:14px">
-        <div class="task"><span class="dot green"></span><div><b>1. Ankommen · 3 Min.</b><p>Locker starten: „Was hat Sie an der Stelle angesprochen?“ Keine Verhör-Atmosphäre.</p></div><time>03:00</time></div>
-        <div class="task"><span class="dot green"></span><div><b>2. Wechselmotiv verstehen · 5 Min.</b><p>„Was müsste bei Ihrem nächsten Arbeitgeber besser sein als heute?“ Daraus ergeben sich die echten Entscheidungskriterien.</p></div><time>08:00</time></div>
-        <div class="task"><span class="dot green"></span><div><b>3. Passung prüfen · 8 Min.</b><p>Erfahrung, gewünschte Stunden, Schichten, Startzeitpunkt, Fahrtweg und fachliche Anforderungen klären.</p></div><time>16:00</time></div>
-        <div class="task"><span class="dot"></span><div><b>4. Auetal passend vorstellen · 8 Min.</b><p>Nicht alle Benefits herunterbeten. Genau die 2–3 Punkte zeigen, die zum Wechselmotiv des Kandidaten passen.</p></div><time>24:00</time></div>
-        <div class="task"><span class="dot"></span><div><b>5. Konkreter nächster Schritt · 5 Min.</b><p>Hospitation, Probearbeiten oder Vertragsgespräch direkt terminieren. Kein „Wir melden uns irgendwann“.</p></div><time>29:00</time></div>
-      </div>
-    </div>
-    <div class="card">
-      <b style="font-size:13px">Die 7 stärksten Fragen</b>
-      <div class="tasks" style="margin-top:14px">
-        <div class="task"><span class="dot green"></span><div><b>„Warum denken Sie gerade über einen Wechsel nach?“</b><p>Zeigt den eigentlichen Schmerzpunkt.</p></div></div>
-        <div class="task"><span class="dot green"></span><div><b>„Was müsste ein Arbeitgeber bieten, damit Sie wirklich wechseln?“</b><p>Direkte Entscheidungskriterien statt Vermutungen.</p></div></div>
-        <div class="task"><span class="dot green"></span><div><b>„Wie sieht Ihr idealer Dienstplan aus?“</b><p>Arbeitszeit ist im Gesundheitswesen ein zentraler Wechselhebel.</p></div></div>
-        <div class="task"><span class="dot"></span><div><b>„Was hat Sie bei früheren Arbeitgebern am meisten gestört?“</b><p>Risiken und Erwartungen werden früh sichtbar.</p></div></div>
-        <div class="task"><span class="dot"></span><div><b>„Was brauchen Sie von einer guten Führungskraft?“</b><p>Hilft, Führung und Kultur passend zu erklären.</p></div></div>
-        <div class="task"><span class="dot"></span><div><b>„Was wäre für Sie ein Grund, nach sechs Monaten wieder zu gehen?“</b><p>Früher Retention-Check.</p></div></div>
-        <div class="task"><span class="dot"></span><div><b>„Wenn alles passt: Wann könnten Sie starten?“</b><p>Verbindlichkeit und Timing.</p></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-head"><div><h3>Gesprächs-Scorecard</h3><p>Nach jedem Interview in 60 Sekunden dokumentieren – damit Bauchgefühl nicht entscheidet.</p></div></div>
-  <div class="card table-wrap">
-    <table class="table"><thead><tr><th>Kriterium</th><th>Gewichtung</th><th>Prüffrage</th><th>Status</th></tr></thead>
-    <tbody>
-      <tr><td><b>Fachliche Passung</b></td><td>25 %</td><td>Qualifikation & relevante Erfahrung</td><td><span class="tag">Pflicht</span></td></tr>
-      <tr><td><b>Schicht-/Stunden-Fit</b></td><td>20 %</td><td>Passt der tatsächliche Einsatz zur Erwartung?</td><td><span class="tag">Pflicht</span></td></tr>
-      <tr><td><b>Wechselmotivation</b></td><td>20 %</td><td>Ist ein echter Wechselgrund vorhanden?</td><td><span class="tag">Wichtig</span></td></tr>
-      <tr><td><b>Team & Haltung</b></td><td>15 %</td><td>Wie beschreibt die Person gute Zusammenarbeit?</td><td><span class="tag amber">Prüfen</span></td></tr>
-      <tr><td><b>Start & Erreichbarkeit</b></td><td>10 %</td><td>Startdatum, Kündigungsfrist, Fahrtweg</td><td><span class="tag">Klar</span></td></tr>
-      <tr><td><b>Abschlusswahrscheinlichkeit</b></td><td>10 %</td><td>Was fehlt noch für ein Ja?</td><td><span class="tag amber">Follow-up</span></td></tr>
-    </tbody></table>
-  </div>
-
-  <div class="callout"><b>Nächste Ausbaustufe:</b> Aus Bewerberdaten automatisch einen Interview-Spickzettel erzeugen: Wechselmotiv, passende Auetal-Benefits, kritische Fragen, Einwände und empfohlener nächster Schritt.</div>
-</section>
-
-<section class="view" id="roi">
-  <div class="section-head"><div><h3>ROI & Geschäftsführung</h3><p>Nicht Klicks reporten – sondern Kosten pro Einstellung und pro Neuaufnahme.</p></div></div>
-  <div class="grid">
-    <div class="card metric"><small>Marketing gesamt</small><strong>2.240 €</strong><span class="delta warn">Ads · Demo</span></div>
-    <div class="card metric"><small>Neue Einstellungen</small><strong>2</strong><span class="delta">+ Pipeline vorhanden</span></div>
-    <div class="card metric"><small>Neuaufnahmen</small><strong>3</strong><span class="delta">Google Ads</span></div>
-    <div class="card metric"><small>Growth Score</small><strong>82 / 100</strong><span class="delta">+9 Punkte</span></div>
-  </div>
-  <div class="twocol" style="margin-top:14px">
-    <div class="card"><b style="font-size:13px">Was das Cockpit beantwortet</b><div class="tasks" style="margin-top:14px">
-      <div class="task"><span class="dot green"></span><div><b>Welche Stelle kostet uns aktuell am meisten?</b><p>Budget und Qualität pro Position statt Bauchgefühl.</p></div></div>
-      <div class="task"><span class="dot green"></span><div><b>Welche Kampagne führt wirklich zu Einstellungen?</b><p>Von der Anzeige bis zum Hire durchgemessen.</p></div></div>
-      <div class="task"><span class="dot green"></span><div><b>Welche Patientenkampagne führt zu tatsächlichen Aufnahmen?</b><p>Google Ads nicht nach Klicks, sondern nach Aufnahmequalität bewerten.</p></div></div>
-    </div></div>
-    <div class="card"><b style="font-size:13px">Executive Summary</b><p style="color:var(--muted);line-height:1.7;font-size:13px">Recruiting entwickelt sich positiv. Zwei Kandidaten sollten heute priorisiert werden. Die Patienten-Kampagne zeigt ausreichende Qualität, um bei vorhandener Kapazität kontrolliert zu skalieren. Der größte nächste Hebel ist die Verknüpfung von Karrierewelt, Stellenportal, Direktvermittlung und Arbeitgeber-Reputation in einer gemeinsamen Datenbasis.</p><div class="callout"><b>Demo-Hinweis:</b> Alle Kennzahlen auf dieser Seite sind Präsentationswerte und keine echten Auetal-Performance-Daten.</div></div>
-  </div>
-</section>
+<section class="view" id="jobs"><div class="section-head"><div><h3>Ihre Karrierewelt</h3><p>Arbeitgeberprofil, Stellen und Kurzbewerbung.</p></div><a class="btn primary" style="color:white;text-decoration:none" href="karriere.html" target="_blank" rel="noopener">Karriereseite ansehen ↗</a></div><div class="card job-card"><div><h4>Pflegefachkräfte · Tagdienst</h4><p>Zuletzt gemeldeter Bedarf: zwei offene Stellen. Aktuellen Stand mit Auetal abstimmen.</p></div><span class="tag amber">Bedarf zuletzt gemeldet</span></div><div class="card"><h3>Stellen &amp; Inhalte</h3><p>Änderungen erfolgen in Abstimmung mit Digitale Gewinner. Die direkte Stellenbearbeitung ist noch nicht angebunden.</p><a class="btn soft" style="color:inherit;text-decoration:none" href="admin.html#jobs">Stellenübersicht</a></div></section>
+<section class="view" id="reputation"><div class="section-head"><div><h3>Sichtbarkeit &amp; Arbeitgebermarke</h3><p>Die gebuchten Kanäle und die gemeinsame Content-Arbeit.</p></div></div><div class="grid"><div class="card"><span class="tag">Gebucht</span><h3>Google-Unternehmensprofil</h3><p>Monatliches Profil-Update, Informationen und Bewertungen.</p></div><div class="card"><span class="tag">Gebucht</span><h3>Facebook &amp; Instagram</h3><p>4–8 individuell gestaltete Beiträge pro Monat, inklusive Themenplanung und monatlicher Auswertung.</p><button class="btn soft" onclick="showView('team-stories')">Content-Eingang öffnen</button></div><div class="card"><span class="tag amber">Ergänzende Maßnahme</span><h3>Kununu</h3><p>Ehrliche, freiwillige Arbeitgeberbewertungen und Profilpflege nach Abstimmung.</p><a class="btn soft" style="color:inherit;text-decoration:none" href="https://www.kununu.com/de/seniorenheim-auetal/kommentare" target="_blank" rel="noopener noreferrer">Profil ansehen ↗</a></div></div><div class="callout">Kanalstatistiken sind noch nicht automatisch angebunden. Es werden keine Beispielzahlen als tatsächliche Reichweite oder Ergebnisse angezeigt.</div></section>
+<section class="view" id="modules"><div class="section-head"><div><h3>Ihre gebuchten Leistungen</h3><p>Projekt- und Betreuungsvertrag vom 04.11.2026.</p></div></div><div class="grid"><div class="card metric"><small>Laufende Betreuung</small><strong>500 €</strong><span class="delta">netto / Monat</span></div><div class="card metric"><small>Hosting & Wartung</small><strong>79 €</strong><span class="delta">netto / Monat</span></div><div class="card metric"><small>Gesamt monatlich</small><strong>579 €</strong><span class="delta">netto / Monat</span></div><div class="card metric"><small>Admin-Dashboard</small><strong>Inklusive</strong><span class="delta">Vertragsbonus</span></div></div><div class="section-head"><div><h3>Im Leistungsumfang enthalten</h3></div></div><div class="card table-wrap"><table class="table"><thead><tr><th>Leistung</th><th>Umfang</th><th>Status</th></tr></thead><tbody><tr><td>Premium-Karrierewelt</td><td>Arbeitgeberprofil, Stellen, Kurzbewerbung</td><td><span class="tag">Gebucht</span></td></tr><tr><td>Google-Unternehmensprofil</td><td>Profilpflege, monatliches Update</td><td><span class="tag">Gebucht</span></td></tr><tr><td>Facebook & Instagram</td><td>4–8 Beiträge monatlich, Auswertung</td><td><span class="tag">Gebucht</span></td></tr><tr><td>Hosting & Wartung</td><td>Karrierewelt, SSL, Backups</td><td><span class="tag">Gebucht</span></td></tr><tr><td>Admin-Dashboard</td><td>Stellen, Bewerbungen, grundlegende Kennzahlen</td><td><span class="tag">Inklusive</span></td></tr><tr><td>Team & Content</td><td>Umfragen, Profile, Beitragsideen</td><td><span class="tag">Ergänzende Werkzeuge</span></td></tr></tbody></table></div><div class="section-head"><div><h3>Optionale Erweiterungen</h3><p>Nicht gebucht. Aktivierung ausschließlich nach gesonderter Vereinbarung.</p></div></div><div class="grid"><div class="card"><span class="tag amber">Nicht gebucht</span><h3>Social Recruiting Ads</h3><p>Gezielte Mitarbeitergewinnung über Facebook und Instagram.</p><p>Vertragliche Option: 790 € netto / Monat zuzüglich freigegebenem Werbebudget.</p></div><div class="card"><span class="tag amber">Nicht gebucht</span><h3>Patientengewinnung &amp; Belegung</h3><p>Zusätzliche Kampagnen und Auswertung.</p></div><div class="card"><span class="tag amber">Nicht gebucht</span><h3>Recruiting Coach &amp; Besetzungssteuerung</h3><p>Erweiterte Funktionen zur Personalgewinnung.</p></div><div class="card"><span class="tag amber">Nicht gebucht</span><h3>Unternehmenswebsite &amp; SEO</h3><p>Erweiterungen über die gebuchte Karrierewelt hinaus nach Abstimmung.</p></div></div><p style="color:var(--muted);font-size:12px">Diese Übersicht ändert keine Vertragsleistungen und löst keine Buchung aus.</p></section>
 <section class="view" id="growthTeamView"><div id="growthTeamContent"><section id="teamWorkspace" hidden aria-label="Mitarbeiter und Content"><div class="tc-head"><div><div class="tc-kicker">Mitarbeiter & Content</div><h2 id="tcTitle">Unser Team erzählt.</h2><p id="tcIntro"></p></div></div><nav class="tc-tabs" aria-label="Teamverwaltung"><a href="#team-surveys" data-tc-tab>Umfragen</a><a href="#team-profiles" data-tc-tab>Mitarbeiterprofile</a><a href="#team-stories" data-tc-tab>Content-Eingang</a></nav><div class="tc-grid"><div class="tc-metric"><small>Sammellinks</small><strong id="tcTotal">–</strong></div><div class="tc-metric"><small>Rückmeldungen</small><strong id="tcReceived">–</strong></div><div class="tc-metric"><small>Neu & ungeprüft</small><strong id="tcNew">–</strong></div></div><div class="tc-panel"><h3 id="tcCreateLabel">Neuen Sammellink erstellen</h3><p class="tc-muted">Ein Link genügt: im Team teilen, mobil ausfüllen, hier zentral empfangen.</p><form id="tcCreate"><label for="tcFormTitle">Titel</label><input id="tcFormTitle" required maxlength="100"><div id="tcQuestionBox" hidden><label for="tcQuestions">Fragen (eine pro Zeile, maximal 12)</label><textarea id="tcQuestions">Was gefällt dir an deiner Arbeit?
 Was können wir verbessern?</textarea><p class="tc-muted">Keine sensiblen Angaben oder Informationen zu Bewohnern erfragen.</p></div><div class="tc-row tc-actions"><button type="submit">Link erstellen</button></div></form></div><p id="tcStatus" class="tc-status" role="status" aria-live="polite"></p><div class="tc-panel"><h3>Deine Sammellinks</h3><div id="tcForms" class="tc-grid"></div></div><div class="tc-panel" id="tcResponses" hidden><h3 id="tcResponseTitle">Rückmeldungen</h3><p class="tc-muted">Alles bleibt intern. Eine redaktionelle Freigabe veröffentlicht nichts automatisch.</p><div id="tcEntries"></div><div class="tc-row tc-actions"><button type="button" class="tc-secondary" id="tcPrev">Zurück</button><button type="button" class="tc-secondary" id="tcNext">Weiter</button></div></div></section></div></section></div></main></div><script>
-const titles={overview:'Geschäftsführer-Cockpit',recruiting:'Recruiting Engine',patients:'Patienten & Belegung',jobs:'Stellenportal',reputation:'Arbeitgebermarke',coach:'Recruiting Coach',roi:'ROI & Wachstum',modules:'Module & Vertrag','team-surveys':'Umfragen','team-profiles':'Mitarbeiterprofile','team-stories':'Content-Eingang'};
+const titles={overview:'Geschäftsführer-Cockpit',recruiting:'Bewerberverwaltung',jobs:'Karrierewelt & Stellen',reputation:'Google & Social Media',modules:'Leistungen & Erweiterungen','team-surveys':'Umfragen','team-profiles':'Mitarbeiterprofile','team-stories':'Content-Eingang'};
 function showView(id){
- const team=id.startsWith('team-'); const desired=team?'#'+id:''; if(team&&location.hash!==desired)history.pushState(null,'',desired);else if(!team&&location.hash.startsWith('#team-'))history.replaceState(null,'',location.pathname+location.search); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===(team?'growthTeamView':id))); document.getElementById('growthDemoNotice').hidden=team||id==='overview'||id==='recruiting';
+ if(!Object.prototype.hasOwnProperty.call(titles,id))id='overview';
+ const team=id.startsWith('team-'); const desired=team?'#'+id:''; if(team&&location.hash!==desired)history.pushState(null,'',desired);else if(!team&&location.hash.startsWith('#team-'))history.replaceState(null,'',location.pathname+location.search); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===(team?'growthTeamView':id))); document.getElementById('growthDemoNotice').hidden=true;
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
  document.getElementById('viewTitle').textContent=titles[id]||'Cockpit';
  window.dispatchEvent(new Event('auetal:growth-view')); window.dispatchEvent(new Event('hashchange'));
