@@ -10,7 +10,7 @@
  const labels={neu:'Neu',kontakt:'Kontakt',gespraech:'Gespräch',hospitation:'Hospitation',eingestellt:'Eingestellt',abgesagt:'Abgesagt',archiviert:'Archiviert'};
  let all=[],authenticated=false,busy=false,lastTotal=null;
  const api=async(path,options={})=>{
-   const result=await fetch(path,{credentials:'same-origin',cache:'no-store',...options});
+   const result=await fetch(path,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000),...options});
    let data={};
    try{data=await result.json();}catch(_){}
    if(!result.ok){const err=new Error(data.error||'request_failed');err.status=result.status;throw err;}
@@ -18,7 +18,7 @@
  };
  const lock=(msg='Bitte melde dich an.')=>{
    authenticated=false;content.hidden=true;if(sidebar)sidebar.hidden=true;gate.hidden=false;
-   all=[];lastTotal=null;
+   all=[];lastTotal=null;document.dispatchEvent(new Event('auetal:lock'));
    if(msg)gateStatus.textContent=msg;
  };
  const text=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
@@ -143,6 +143,7 @@
  };
  const unlock=()=>{
    authenticated=true;gate.hidden=true;content.hidden=false;if(sidebar)sidebar.hidden=false;
+   document.dispatchEvent(new Event('auetal:unlock'));
    load();
  };
  const check=async()=>{
@@ -163,9 +164,10 @@
      await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},
        body:JSON.stringify({password:password.value})});
      password.value='';unlock();
-   }catch(e){gateStatus.textContent=e.status===429?'Zu viele Versuche. Bitte später erneut versuchen.':'Anmeldung nicht möglich. Zugangsdaten prüfen.';}
+   }catch(e){gateStatus.textContent=e.status===429?'Zu viele Versuche. Bitte später erneut versuchen.':e.status===401?'Passwort nicht korrekt.':e.name==='TimeoutError'?'Zeitüberschreitung. Bitte erneut versuchen.':'Anmeldung nicht möglich. Verbindung prüfen.';}
    finally{btn.disabled=false;}
  });
+ document.addEventListener('auetal:session-expired',()=>lock('Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.'));
  document.getElementById('adminLogout')?.addEventListener('click',async()=>{
    try{await api('/api/admin/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});}catch(_){}
    lock('Du bist abgemeldet.');form.hidden=false;password.value='';
