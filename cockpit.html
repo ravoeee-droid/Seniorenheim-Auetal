@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Auetal Growth Cockpit · Demo</title>
+<title>Auetal Growth Cockpit</title>
 <style>
 :root{--bg:#f6f3ef;--card:#fff;--ink:#1e2320;--muted:#6c746f;--line:#e6e0d9;--brand:#8f1f32;--brand2:#b34859;--green:#2f7d5b;--amber:#b47c2b;--blue:#3f6e8f;--shadow:0 18px 50px rgba(34,31,27,.08);--r:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
@@ -14,12 +14,11 @@ button,a{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:2
 @media(max-width:1050px){.app{grid-template-columns:1fr}.sidebar{display:none}.mobile-nav{display:flex;overflow:auto;gap:8px;padding:10px 16px;background:#211d1e;position:sticky;top:78px;z-index:4}.mobile-nav button{white-space:nowrap;border:0;border-radius:999px;padding:8px 11px;background:#342d2f;color:#ddd}.mobile-nav button.active{background:#fff;color:#211d1e}.grid{grid-template-columns:repeat(2,1fr)}.hero,.twocol{grid-template-columns:1fr}.topbar{padding:18px 16px}.content{padding:20px 16px 40px}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.hero h2{font-size:28px}.top-actions .pill{display:none}.frow{grid-template-columns:100px 1fr 45px}.table-wrap{overflow:auto}.content{padding-top:16px}.billing-models{grid-template-columns:1fr}.billing-config{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}.billing-kpis{grid-template-columns:1fr}}
 </style>
-</head>
-<body>
-<div class="app">
+<link rel="stylesheet" href="assets/team-dashboard.css?v=3"><style>[hidden]{display:none!important}.sidebar{overflow-y:auto;display:flex;flex-direction:column}.sidebar-foot{position:static;margin-top:auto}.growth-nav-label{font-size:10px;letter-spacing:.1em;color:#b4a6a9;margin:15px 12px 4px}.growth-demo-notice{padding:10px 14px;background:#fff4db;color:#6f4d13;border-radius:10px;margin-bottom:18px;font-size:13px;font-weight:600}#teamWorkspace{margin:0}#teamWorkspace h2{font:800 28px/1.15 Inter,system-ui,sans-serif}#teamWorkspace h3{font:750 16px/1.3 Inter,system-ui,sans-serif}#teamWorkspace .tc-panel,#teamWorkspace .tc-card{border-radius:22px;border-color:var(--line);box-shadow:var(--shadow)}#teamWorkspace .tc-metric strong{font:800 32px/1.3 Inter,system-ui,sans-serif}#teamWorkspace .tc-tabs a[aria-current="page"]{background:var(--brand);border-color:var(--brand)}#teamWorkspace .tc-kicker{color:var(--brand)}#teamWorkspace .tc-metric{background:white;border-radius:22px}.mobile-nav{flex-wrap:wrap}.hero-actions{flex-wrap:wrap}</style></head>
+<body><div id="growthGate" style="max-width:480px;margin:8vh auto;padding:24px"><div class="hero-main"><div class="eyebrow">Seniorenheim Auetal · Geschützter Zugang</div><h2 style="margin:12px 0">Growth Cockpit</h2><p>Bitte melde dich mit dem bestehenden Dashboard-Passwort an.</p><form id="growthLogin"><label for="growthPassword">Dashboard-Passwort</label><input id="growthPassword" type="password" autocomplete="current-password" required style="display:block;width:100%;padding:12px;margin:10px 0 16px;border:1px solid #ddd;border-radius:10px;font:inherit"><button class="btn primary" type="submit">Anmelden</button></form><p id="growthGateStatus" role="status" aria-live="polite">Verbindung wird geprüft …</p></div></div><div class="app" id="growthApp" hidden>
 <aside class="sidebar">
   <div class="brand"><div class="mark">A</div><div><small>Seniorenheim</small><strong>AUETAL</strong></div></div>
-  <div class="demo">Growth Cockpit · Demo<br><b>Beispieldaten für Präsentation</b></div>
+  <div class="demo">Growth Cockpit<br><b>Geschützter Arbeitsbereich</b></div>
   <nav class="nav">
     <button class="active" data-view="overview"><span>⌂</span>Übersicht</button>
     <button data-view="recruiting"><span>◎</span>Recruiting</button>
@@ -28,82 +27,26 @@ button,a{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:2
     <button data-view="reputation"><span>★</span>Arbeitgebermarke</button>
     <button data-view="coach"><span>✦</span>Recruiting Coach</button>
     <button data-view="roi"><span>↗</span>ROI & Wachstum</button><button data-view="modules"><span>◫</span>Module & Vertrag</button><a href="besetzungssteuerung.html" style="color:#cfc7c8;padding:11px 12px;text-decoration:none;display:block">⚙ Besetzungssteuerung</a><a href="seo-center.html" style="color:#cfc7c8;padding:11px 12px;text-decoration:none;display:block">⌕ SEO & Content</a><a href="angebot-konfigurator.html" style="color:#cfc7c8;padding:11px 12px;text-decoration:none;display:block">€ Angebot kalkulieren</a>
-  </nav>
+  <div class="growth-nav-label">MITARBEITER &amp; CONTENT</div><button data-view="team-surveys"><span>▤</span>Umfragen</button><button data-view="team-profiles"><span>♙</span>Mitarbeiterprofile</button><button data-view="team-stories"><span>✎</span>Content-Eingang</button></nav>
   <div class="sidebar-foot">Powered by <b>Digitale Gewinner</b><br>Konzeptstand · 30.09.2026</div>
 </aside>
 
 <main class="main">
 <header class="topbar">
   <div><h1 id="viewTitle">Geschäftsführer-Cockpit</h1><div class="sub">Seniorenheim Auetal · Echte</div></div>
-  <div class="top-actions"><span class="pill">● Systeme aktiv</span><span class="pill">Letzte 30 Tage</span><div class="avatar">GF</div></div>
+  <div class="top-actions"><span class="pill">● Geschützter Zugang</span><button id="growthLogout" class="btn soft" type="button">Abmelden</button><div class="avatar">GF</div></div>
 </header>
 <div class="mobile-nav">
-  <button class="active" data-view="overview">Übersicht</button><button data-view="recruiting">Recruiting</button><button data-view="patients">Patienten</button><button data-view="jobs">Jobs</button><button data-view="reputation">Reputation</button><button data-view="coach">Coach</button><button data-view="roi">ROI</button><button data-view="modules">Module</button>
+  <button class="active" data-view="overview">Übersicht</button><button data-view="recruiting">Recruiting</button><button data-view="patients">Patienten</button><button data-view="jobs">Jobs</button><button data-view="reputation">Reputation</button><button data-view="coach">Coach</button><button data-view="roi">ROI</button><button data-view="modules">Module</button><button data-view="team-surveys">Umfragen</button><button data-view="team-profiles">Teamprofile</button><button data-view="team-stories">Content</button>
 </div>
 
-<div class="content">
+<div class="content"><div class="growth-demo-notice" id="growthDemoNotice" hidden>Konzeptansicht · Beispielwerte und nicht angebundene Funktionen. Keine Live-Zahlen oder Vertragsänderungen.</div>
 <section class="view active" id="overview">
-  <div class="hero">
-    <div class="hero-main">
-      <div class="eyebrow">Auetal Growth OS</div>
-      <h2>Personal, Auslastung und Arbeitgebermarke in einem System.</h2>
-      <p>Eine zentrale Sicht für die Geschäftsführung: Was läuft, wo entstehen Bewerber und Anfragen, wo verlieren wir Potenzial – und welcher nächste Schritt bringt den größten Hebel?</p>
-      <div class="hero-actions"><button class="btn primary" onclick="showView('recruiting')">Recruiting ansehen</button><button class="btn soft" onclick="showView('patients')">Patientengewinnung</button><a class="btn soft" href="besetzungssteuerung.html" style="text-decoration:none;color:inherit">Besetzungssteuerung</a></div>
-    </div>
-    <div class="signal"><small>Growth Health Score</small><div class="score">82</div><div class="bar"><i></i></div>
-      <ul><li>Recruiting-Funnel gewinnt an Tempo</li><li>2 heiße Bewerber warten auf Rückruf</li><li>Google-Kampagne hat freie Kapazität</li></ul>
-    </div>
-  </div>
-
-  <div class="grid">
-    <div class="card metric"><small>Aktive Bewerbungen</small><strong>23</strong><span class="delta">↑ 18 % zum Vormonat</span></div>
-    <div class="card metric"><small>Interviews geplant</small><strong>7</strong><span class="delta">3 diese Woche</span></div>
-    <div class="card metric"><small>Patientenanfragen</small><strong>18</strong><span class="delta">↑ 6 neue</span></div>
-    <div class="card metric"><small>Geschätzter Cost per Hire</small><strong>2.380 €</strong><span class="delta">unter Zielwert 2.500 €</span></div>
-  </div>
-
-  <div class="section-head"><div><h3>Was jetzt Aufmerksamkeit braucht</h3><p>Das Cockpit priorisiert automatisch die nächsten Entscheidungen.</p></div></div>
-  <div class="twocol">
-    <div class="card tasks">
-      <div class="task"><span class="dot red"></span><div><b>2 qualifizierte Pflegefachkräfte heute zurückrufen</b><p>Beide haben Wechselbereitschaft „sofort / &lt; 4 Wochen“ angegeben.</p></div><time>Heute</time></div>
-      <div class="task"><span class="dot"></span><div><b>Creative für Nachtdienst tauschen</b><p>Cost per qualified applicant liegt 41 % über dem besten Creative.</p></div><time>Heute</time></div>
-      <div class="task"><span class="dot green"></span><div><b>Google-Kampagne „Pflegeplatz Echte“ skalieren</b><p>3 qualifizierte Anfragen bei guter Conversion – Budget kann kontrolliert erhöht werden.</p></div><time>Empfohlen</time></div>
-    </div>
-    <div class="card">
-      <b style="font-size:13px">Recruiting-Funnel</b>
-      <div class="funnel" style="margin-top:16px">
-        <div class="frow"><span>Ad-Klicks</span><div class="track"><i style="width:100%"></i></div><b>612</b></div>
-        <div class="frow"><span>Karrierewelt</span><div class="track"><i style="width:72%"></i></div><b>441</b></div>
-        <div class="frow"><span>Bewerbungen</span><div class="track"><i style="width:28%"></i></div><b>23</b></div>
-        <div class="frow"><span>Qualifiziert</span><div class="track"><i style="width:18%"></i></div><b>11</b></div>
-        <div class="frow"><span>Interviews</span><div class="track"><i style="width:12%"></i></div><b>7</b></div>
-        <div class="frow"><span>Einstellungen</span><div class="track"><i style="width:5%"></i></div><b>2</b></div>
-      </div>
-    </div>
-  </div>
+<div class="hero"><div class="hero-main"><div class="eyebrow">Auetal Growth OS</div><h2>Personal, Auslastung und Arbeitgebermarke in einem System.</h2><p>Dein zentraler Überblick über echte Bewerbungen, Mitarbeiterfeedback und neue Content-Ideen.</p><div class="hero-actions"><button class="btn primary" onclick="showView('recruiting')">Recruiting ansehen</button><button class="btn soft" onclick="showView('team-stories')">Content-Eingang</button></div></div><div class="signal"><small>Systemstatus</small><div class="score" style="font-size:32px" id="growthSignal">–</div><p id="growthSignalText">Daten werden geladen.</p></div></div>
+<div class="grid"><div class="card metric"><small>Gespeicherte Bewerbungen</small><strong id="gApplicants">–</strong><span class="delta">Live · Bewerberdatenbank</span></div><div class="card metric"><small>Neue Bewerbungen</small><strong id="gNewApplicants">–</strong><span class="delta">Noch nicht kontaktiert</span></div><div class="card metric"><small>Mitarbeiter-Rückmeldungen</small><strong id="gReplies">–</strong><span class="delta">Über alle Sammellinks</span></div><div class="card metric"><small>Neu & ungeprüft</small><strong id="gUnread">–</strong><span class="delta">Content und Feedback</span></div></div>
+<div class="section-head"><div><h3>Dein Arbeitsplatz</h3><p>Alle operativen Bereiche an einem Ort.</p></div></div><div class="grid"><div class="card"><div class="eyebrow">Team</div><h3>Mitarbeiterprofile</h3><p>Gesichter, Spitznamen und persönliche Geschichten sammeln.</p><button class="btn soft" onclick="showView('team-profiles')">Profile öffnen</button></div><div class="card"><div class="eyebrow">Feedback</div><h3>Umfragen</h3><p>Fragen erstellen und Rückmeldungen auswerten.</p><button class="btn soft" onclick="showView('team-surveys')">Umfragen öffnen</button></div><div class="card"><div class="eyebrow">Social Media</div><h3>Content-Eingang</h3><p>Ideen, Fotos und Entwürfe direkt verwalten.</p><button class="btn primary" onclick="showView('team-stories')">Content öffnen</button></div><div class="card"><div class="eyebrow">Arbeitgebermarke</div><h3>Kununu</h3><p>Arbeitgeberprofil aktualisieren und ehrliche Bewertungen anregen.</p><a class="btn soft" href="https://www.kununu.com/de/seniorenheim-auetal/kommentare" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;color:inherit">Profil öffnen</a></div></div>
 </section>
-
-<section class="view" id="recruiting">
-  <div class="section-head"><div><h3>Recruiting Engine</h3><p>Meta Ads → Karrierewelt → Bewerbung → Qualifizierung → Gespräch → Einstellung</p></div><div class="tabs"><button class="active">30 Tage</button><button>90 Tage</button></div></div>
-  <div class="grid">
-    <div class="card metric"><small>Werbebudget</small><strong>1.240 €</strong><span class="delta warn">Meta Recruiting</span></div>
-    <div class="card metric"><small>Bewerbungen</small><strong>23</strong><span class="delta">53,91 € pro Bewerbung</span></div>
-    <div class="card metric"><small>Qualifiziert</small><strong>11</strong><span class="delta">47,8 % Qualität</span></div>
-    <div class="card metric"><small>Einstellungen</small><strong>2</strong><span class="delta">Demo-Ziel: 2–3 / Monat</span></div>
-  </div>
-  <div class="section-head"><div><h3>Bewerber-Pipeline</h3><p>Priorisiert nach Wechselbereitschaft und Passung.</p></div></div>
-  <div class="card table-wrap">
-    <table class="table"><thead><tr><th>Kandidat</th><th>Rolle</th><th>Quelle</th><th>Status</th><th>Priorität</th><th>Nächster Schritt</th></tr></thead>
-    <tbody>
-      <tr><td><b>Anna K.</b></td><td>Pflegefachkraft</td><td>Meta</td><td><span class="tag">Qualifiziert</span></td><td>94 %</td><td>Heute anrufen</td></tr>
-      <tr><td><b>Marco S.</b></td><td>Pflegefachkraft</td><td>Stellenportal</td><td><span class="tag amber">Neu</span></td><td>89 %</td><td>WhatsApp bestätigen</td></tr>
-      <tr><td><b>Lea M.</b></td><td>Pflegeassistenz</td><td>Meta</td><td><span class="tag">Interview</span></td><td>86 %</td><td>02.10 · 10:30</td></tr>
-      <tr><td><b>Daniel R.</b></td><td>Wohnbereichsleitung</td><td>Direktvermittlung</td><td><span class="tag red">Active Sourcing</span></td><td>82 %</td><td>Profil vorstellen</td></tr>
-    </tbody></table>
-  </div>
-  <div class="callout"><b>Direktvermittlung integriert:</b> Wenn eine Position über Ads nicht schnell genug besetzt wird, kann das System automatisch in Active Sourcing / Direktvermittlung wechseln – statt einfach mehr Werbebudget zu verbrennen.</div>
-</section>
-
+<section class="view" id="recruiting"><div class="section-head"><div><h3>Recruiting Engine</h3><p>Echte Bewerberdaten aus der geschützten Auetal-Datenbank.</p></div><a class="btn primary" href="admin.html#pipeline" style="color:white;text-decoration:none">Bewerber bearbeiten ↗</a></div><div class="grid"><div class="card metric"><small>Bewerbungen insgesamt</small><strong id="grTotal">–</strong></div><div class="card metric"><small>Neu</small><strong id="grNew">–</strong></div><div class="card metric"><small>Kontakt & Gespräch</small><strong id="grTalk">–</strong></div><div class="card metric"><small>Eingestellt</small><strong id="grHired">–</strong></div></div><div class="section-head"><div><h3>Bewerber-Pipeline</h3><p>Die 50 neuesten Einträge · alle Details und Statusänderungen in der Bewerberverwaltung.</p></div><button type="button" id="growthRefresh" class="btn soft">Aktualisieren</button></div><div class="card table-wrap"><table class="table"><thead><tr><th>Name</th><th>Rolle</th><th>Status</th><th>Quelle</th></tr></thead><tbody id="growthApplicants"></tbody></table><p id="growthRecruitStatus" role="status"></p></div><div class="callout"><b>Werbedaten:</b> Meta-Kampagnenstatistiken sind noch nicht verbunden. Es werden keine geschätzten Ergebnisse als tatsächliche Leistung angezeigt.</div></section>
 <section class="view" id="patients">
   <div class="section-head"><div><h3>Patienten- & Belegungswachstum</h3><p>Google Ads fängt bestehende Nachfrage ab und führt sie direkt in die Aufnahmepipeline.</p></div></div>
   <div class="grid">
@@ -298,13 +241,11 @@ button,a{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:2
     <div class="card"><b style="font-size:13px">Executive Summary</b><p style="color:var(--muted);line-height:1.7;font-size:13px">Recruiting entwickelt sich positiv. Zwei Kandidaten sollten heute priorisiert werden. Die Patienten-Kampagne zeigt ausreichende Qualität, um bei vorhandener Kapazität kontrolliert zu skalieren. Der größte nächste Hebel ist die Verknüpfung von Karrierewelt, Stellenportal, Direktvermittlung und Arbeitgeber-Reputation in einer gemeinsamen Datenbasis.</p><div class="callout"><b>Demo-Hinweis:</b> Alle Kennzahlen auf dieser Seite sind Präsentationswerte und keine echten Auetal-Performance-Daten.</div></div>
   </div>
 </section>
-</div>
-</main>
-</div>
-<script>
-const titles={overview:'Geschäftsführer-Cockpit',recruiting:'Recruiting Engine',patients:'Patienten & Belegung',jobs:'Stellenportal',reputation:'Arbeitgebermarke',coach:'Recruiting Coach',roi:'ROI & Wachstum',modules:'Module & Vertrag'};
+<section class="view" id="growthTeamView"><div id="growthTeamContent"><section id="teamWorkspace" hidden aria-label="Mitarbeiter und Content"><div class="tc-head"><div><div class="tc-kicker">Mitarbeiter & Content</div><h2 id="tcTitle">Unser Team erzählt.</h2><p id="tcIntro"></p></div></div><nav class="tc-tabs" aria-label="Teamverwaltung"><a href="#team-surveys" data-tc-tab>Umfragen</a><a href="#team-profiles" data-tc-tab>Mitarbeiterprofile</a><a href="#team-stories" data-tc-tab>Content-Eingang</a></nav><div class="tc-grid"><div class="tc-metric"><small>Sammellinks</small><strong id="tcTotal">–</strong></div><div class="tc-metric"><small>Rückmeldungen</small><strong id="tcReceived">–</strong></div><div class="tc-metric"><small>Neu & ungeprüft</small><strong id="tcNew">–</strong></div></div><div class="tc-panel"><h3 id="tcCreateLabel">Neuen Sammellink erstellen</h3><p class="tc-muted">Ein Link genügt: im Team teilen, mobil ausfüllen, hier zentral empfangen.</p><form id="tcCreate"><label for="tcFormTitle">Titel</label><input id="tcFormTitle" required maxlength="100"><div id="tcQuestionBox" hidden><label for="tcQuestions">Fragen (eine pro Zeile, maximal 12)</label><textarea id="tcQuestions">Was gefällt dir an deiner Arbeit?
+Was können wir verbessern?</textarea><p class="tc-muted">Keine sensiblen Angaben oder Informationen zu Bewohnern erfragen.</p></div><div class="tc-row tc-actions"><button type="submit">Link erstellen</button></div></form></div><p id="tcStatus" class="tc-status" role="status" aria-live="polite"></p><div class="tc-panel"><h3>Deine Sammellinks</h3><div id="tcForms" class="tc-grid"></div></div><div class="tc-panel" id="tcResponses" hidden><h3 id="tcResponseTitle">Rückmeldungen</h3><p class="tc-muted">Alles bleibt intern. Eine redaktionelle Freigabe veröffentlicht nichts automatisch.</p><div id="tcEntries"></div><div class="tc-row tc-actions"><button type="button" class="tc-secondary" id="tcPrev">Zurück</button><button type="button" class="tc-secondary" id="tcNext">Weiter</button></div></div></section></div></section></div></main></div><script>
+const titles={overview:'Geschäftsführer-Cockpit',recruiting:'Recruiting Engine',patients:'Patienten & Belegung',jobs:'Stellenportal',reputation:'Arbeitgebermarke',coach:'Recruiting Coach',roi:'ROI & Wachstum',modules:'Module & Vertrag','team-surveys':'Umfragen','team-profiles':'Mitarbeiterprofile','team-stories':'Content-Eingang'};
 function showView(id){
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+ const team=id.startsWith('team-'); const desired=team?'#'+id:''; if(team&&location.hash!==desired)history.pushState(null,'',desired);else if(!team&&location.hash.startsWith('#team-'))history.replaceState(null,'',location.pathname+location.search); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===(team?'growthTeamView':id))); document.getElementById('growthDemoNotice').hidden=team||id==='overview'||id==='recruiting'; window.dispatchEvent(new Event('auetal:growth-view')); if(team)window.dispatchEvent(new Event('hashchange'));
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
  document.getElementById('viewTitle').textContent=titles[id]||'Cockpit';
  window.scrollTo({top:0,behavior:'smooth'});
@@ -372,5 +313,5 @@ function chooseBilling(model){
 document.querySelectorAll('.billing-option').forEach(btn=>btn.addEventListener('click',()=>chooseBilling(btn.dataset.billing)));
 recalcModules();
 </script>
-</body>
+<script src="assets/team-dashboard.js?v=4" defer></script><script src="assets/growth-live.js" defer></script></body>
 </html>
