@@ -25,7 +25,7 @@ module.exports=async(req,res)=>{
   }
   if(!answers.some(a=>a.answer)&&!photo)return send(res,422,{error:'empty_submission'});
   if(f.kind==='profile'&&(!answers[0]?.answer||!answers[2]?.answer))return send(res,422,{error:'name_role_required'});
-  if(f.kind==='media'&&!photo)return send(res,422,{error:'photo_required'});
+  if(f.kind==='media'&&!photo&&!answers[0]?.answer&&!answers[1]?.answer)return send(res,422,{error:'empty_submission'});
   const rows=await db.query("INSERT INTO auetal_team_submissions(form_id,answers,image_jpeg,consent_web,consent_social) SELECT id,$2::jsonb,decode($3,'base64'),$4,$5 FROM auetal_team_forms WHERE id=$1 AND active=true RETURNING id",[f.id,JSON.stringify(answers),photo,web,social]);
   return send(res,rows.length?201:404,rows.length?{success:true}:{error:'form_not_found'});
  }catch(e){console.error('auetal_team_submit_failed');return send(res,503,{error:'service_unavailable'});}
