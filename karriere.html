@@ -336,7 +336,57 @@
     <section class="career-final section"><div class="wrap career-final-grid"><div class="reveal"><p class="eyebrow light"><span></span> Noch unsicher?</p><h2>Ein Gespräch ist ehrlicher als zehn Stellenanzeigen.</h2><p>Dein Ansprechpartner für erste Fragen ist Frank Denecke. Du brauchst für ein unverbindliches Gespräch keinen fertigen Lebenslauf. Ein persönlicher Besuch und eine Hospitation sind auf Wunsch möglich.</p></div><div class="final-actions reveal delay-1"><a href="tel:+49555399430"><small>Direkt anrufen</small><strong>05553 99430</strong><span>↗</span></a><a href="mailto:info@seniorenheim-auetal.de?subject=Interesse%20an%20einem%20Kennenlernen"><small>Unverbindlich schreiben</small><strong>info@seniorenheim-auetal.de</strong><span>↗</span></a><a href="https://seniorenheim-auetal.de/bewerbungsformular/" target="_blank" rel="noopener noreferrer"><small>Lieber direkt bewerben?</small><strong>Offizielles Bewerbungsformular</strong><span>↗</span></a></div></div></section>
   </main>
 
-  <footer class="site-footer site-footer-dark"><div class="wrap footer-grid"><div class="brand footer-brand"><span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="25"/><path d="M20 43 32 16l12 27M25 34h14"/></svg></span><span class="brand-copy"><small>Seniorenheim</small><strong>AUETAL</strong></span></div><p>Seniorenheim Auetal · Familiengeführt in Kalefeld-Echte. Die konkreten Arbeitsbedingungen klären wir persönlich.</p><div class="footer-links"><a href="index.html">Startseite</a><a href="https://seniorenheim-auetal.de/jobs/" target="_blank" rel="noopener noreferrer">Weitere Stellen</a><a href="https://seniorenheim-auetal.de/virtueller-rundgang/" target="_blank" rel="noopener noreferrer">Virtueller Rundgang</a><a href="https://seniorenheim-auetal.de/barrierefreiheit/" target="_blank" rel="noopener noreferrer">Barrierefreiheit</a><a href="https://seniorenheim-auetal.de/impressum/">Impressum</a><a href="https://seniorenheim-auetal.de/datenschutz/">Datenschutz</a></div></div></footer>
+  <footer class="site-footer site-footer-dark"><div class="wrap footer-grid"><div class="brand footer-brand"><span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="25"/><path d="M20 43 32 16l12 27M25 34h14"/></svg></span><span class="brand-copy"><small>Seniorenheim</small><strong>AUETAL</strong></span></div><p>Seniorenheim Auetal · Familiengeführt in Kalefeld-Echte. Die konkreten Arbeitsbedingungen klären wir persönlich.</p><div class="footer-links"><a href="index.html">Startseite</a><a href="https://seniorenheim-auetal.de/jobs/" target="_blank" rel="noopener noreferrer">Weitere Stellen</a><a href="https://seniorenheim-auetal.de/virtueller-rundgang/" target="_blank" rel="noopener noreferrer">Virtueller Rundgang</a><a href="https://seniorenheim-auetal.de/barrierefreiheit/" target="_blank" rel="noopener noreferrer">Barrierefreiheit</a><a href="https://seniorenheim-auetal.de/impressum/">Impressum</a><a href="https://seniorenheim-auetal.de/datenschutz/">Datenschutz</a><button id="privacyChoice" type="button" style="color:inherit;background:transparent;border:none;text-decoration:underline;padding:8px 0;cursor:pointer;font:inherit">Tracking ändern oder widerrufen</button></div></div></footer>
+<style>
+#auConsent{position:fixed;inset:auto 12px 88px auto;max-width:min(445px,calc(100vw - 24px));max-height:65dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;z-index:2147483646;padding:18px;border:1px solid #d5dad6;background:white;color:#19352d;border-radius:16px;box-shadow:0 6px 32px #0003;font:15px/1.45 system-ui;text-align:left}
+#auConsent[hidden]{display:none!important}
+#auConsent p{font:inherit;color:inherit;margin:7px 0}
+#auConsent a{color:inherit;text-decoration:underline}
+#auConsent div{display:flex;gap:8px;margin-top:12px}
+#auConsent button{flex:1;background:#183c31;color:white;border:0;border-radius:10px;font:600 15px system-ui;min-height:44px;cursor:pointer}
+#auConsent summary{cursor:pointer;text-decoration:underline}
+</style>
+<aside id="auConsent" hidden aria-labelledby="auTitle" data-lenis-prevent>
+<strong id="auTitle">Dürfen wir die Wirkung unserer Anzeigen messen?</strong>
+<p>Nur mit deiner Zustimmung melden wir Meta den Besuch und eine erfolgreich gesendete Anfrage. Deine Angaben aus dem Formular bleiben davon ausgenommen. Du kannst dich auch ohne Tracking bewerben.</p>
+<details><summary>Datenschutz und Widerruf</summary>
+<p>Das Seniorenheim Auetal nutzt den Meta-Pixel zur Erfolgsmessung und Optimierung der Werbung. Meta Platforms Ireland erhält dabei IP-Adresse, Browserdaten, Zeitpunkt, Seitenadresse ohne Suchparameter, ggf. Anzeigenklick-ID und vorhandene Meta-Cookies. Meta kann diese Daten deinem Profil zuordnen und auch in den USA verarbeiten.</p>
+<p>Grundlage ist deine Einwilligung. Wir merken uns deine Wahl für 90 Tage in diesem Browser. Du kannst sie unten auf der Seite jederzeit für die Zukunft ändern oder widerrufen. <a href="https://seniorenheim-auetal.de/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutz Auetal</a> · <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Datenschutz Meta</a></p></details>
+<div><button type="button" id="auNo">Ablehnen</button><button type="button" id="auYes">Zustimmen</button></div>
+</aside>
+<script>
+(()=>{
+ const byId=id=>document.getElementById(id), panel=byId('auConsent'),key='auetal.adMeasurement.v1', age=90*86400000;
+ let viewed=false, memory=null;
+ function choice(){
+   let item;
+   try{item=JSON.parse(localStorage.getItem(key))}catch{item=memory}
+   return item && item.expires>Date.now() && typeof item.allow==='boolean'?item.allow:null;
+ }
+ function measure(event){
+   if(choice()!==true || (event==='PageView'&&viewed))return;
+   if(event==='PageView')viewed=true;
+   const args=new URLSearchParams({id:'1241405578209566',ev:event,dl:'https://karriere.seniorenheim-auetal.de/',ts:String(Date.now()),noscript:'1'});
+   const click=new URLSearchParams(location.search).get('fbclid');
+   if(click && /^[a-zA-Z0-9_-]{20,500}$/.test(click))args.set('fbc','fb.1.'+Math.floor(performance.timeOrigin)+'.'+click);
+   const img=new Image();img.referrerPolicy='no-referrer';
+   img.src='https://www.facebook.com/tr/?'+args;
+ }
+ function save(allow){
+   memory={allow,expires:Date.now()+age};
+   try{localStorage.setItem(key,JSON.stringify(memory))}catch{try{localStorage.removeItem(key)}catch{}}
+   panel.hidden=true;
+   if(allow)measure('PageView');
+ }
+ byId('auYes').onclick=()=>save(true);
+ byId('auNo').onclick=()=>save(false);
+ byId('privacyChoice').onclick=()=>{panel.hidden=false;byId('auNo').focus({preventScroll:true})};
+ function refresh(){panel.hidden=choice()!==null;measure('PageView')}
+ window.addEventListener('storage',e=>{if(!e.key||e.key===key)refresh()});
+ document.addEventListener('auetal:application-received',()=>measure('Lead'));
+ refresh();
+})();
+</script>
   <div class="mobile-action dark"><a href="#jobFlow">Jetzt bewerben</a><a href="tel:+49555399430">Anrufen</a></div>
   <script src="assets/app.js"></script><script src="assets/jobmatch.js?v=20261228"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
