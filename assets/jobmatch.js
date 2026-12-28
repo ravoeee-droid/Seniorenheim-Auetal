@@ -14,7 +14,7 @@
  ];
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
  const href=(text,url,cls='text-link')=>{const a=el('a',cls,text);a.href=url;return a;};
- const focusH=()=>{const h=stage.querySelector('h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}};
+ const focusH=()=>{const card=document.getElementById('jobFlow');if(card&&card.getBoundingClientRect().top<60)card.scrollIntoView({block:'start'});const h=stage.querySelector('h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}};
  const render=(focus=false)=>{
    const n=step+1;
    if(counter)counter.textContent=String(n).padStart(2,'0')+' / 05';
@@ -32,7 +32,7 @@
      const arrow=el('span','','→');arrow.setAttribute('aria-hidden','true');btn.append(arrow);
      btn.addEventListener('click',()=>{data[info.k]=value;step++;render(true);});options.append(btn);
    }
-   screen.append(options);stage.append(screen);if(focus)focusH();
+   screen.append(el('p','choice-hint','Wähle eine Antwort, um weiterzugehen.'),options);stage.append(screen);if(focus)focusH();
  };
  const simpleContact=()=>{
    const emailBody=['Guten Tag,','', 'ich möchte das Auetal-Team kennenlernen.','',
@@ -85,12 +85,17 @@
    form.append(submit);
    const feedback=el('p','auetal-contact-feedback');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');form.append(feedback);
    form.append(el('p','flow-clarification','Deine Angaben gehen ausschließlich an Auetal und werden nur für diese Kontaktaufnahme genutzt.'));
-   root.append(form,simpleContact());stage.append(root);
-   fetch('/api/bewerbung',{cache:'no-store'}).then(r=>r.ok?r.json():{ready:false}).then(v=>{
-     submit.disabled=v.ready!==true;
-     if(!v.ready)feedback.textContent='Die Kontaktaufnahme über diese Seite ist gerade nicht verfügbar. Ruf uns gern an oder nutze die Links unten.';
-     else feedback.textContent='';
-   }).catch(()=>{feedback.textContent='Die Kontaktaufnahme über diese Seite ist gerade nicht erreichbar. Ruf uns gern an oder schreib uns eine E-Mail.';});
+   const fallback=simpleContact();
+   
+   const status=el('p','flow-clarification','Kontaktmöglichkeiten werden geladen …');
+   status.setAttribute('role','status');
+   root.append(status,fallback);stage.append(root);
+   fetch('/api/bewerbung',{cache:'no-store',signal:window.AbortSignal?.timeout?.(10000)}).then(r=>r.ok?r.json():{ready:false}).then(v=>{
+     if(v.ready!==true)throw new Error('unavailable');
+     status.replaceWith(form);submit.disabled=false;
+   }).catch(()=>{
+     status.textContent='Das Online-Formular ist gerade nicht verfügbar. Ruf uns direkt an oder öffne den E-Mail-Entwurf mit deinen Antworten. Du entscheidest, ob du ihn abschickst.';
+   });
    form.addEventListener('submit',async event=>{
      event.preventDefault();
      if(submit.disabled)return;
@@ -130,3 +135,4 @@
    new IntersectionObserver(entries=>{for(const e of entries)document.body.classList.toggle('flow-in-view',e.isIntersecting);},{threshold:.15}).observe(flow);
  }
 })();
+
