@@ -4,7 +4,7 @@ const nodemailer=require('nodemailer');
 
 // Bewerberdaten bleiben ausschließlich in der geschützten Auetal-Datenbank.
 // Die interne Benachrichtigung enthält absichtlich KEINE personenbezogenen Angaben.
-async function notifyAuetal() {
+async function notifyAuetal(isTest) {
  const user=(process.env.AUETAL_MAIL_USER||'').trim();
  const pass=process.env.AUETAL_MAIL_PASSWORD||'';
  if(!user||!pass||process.env.AUETAL_NOTIFY_APPLICATIONS==='false')return;
@@ -14,10 +14,12 @@ async function notifyAuetal() {
    tls:{minVersion:'TLSv1.2',rejectUnauthorized:true}
  });
  try {
-   await transport.sendMail({
-     from:user,to:user,subject:'Neue Bewerbung – Auetal Karrierewelt',
+   const delivery=await transport.sendMail({
+     from:user,to:user,subject:isTest?'[TEST] Auetal Karrierewelt – kein Rückruf erforderlich':'Neue Bewerbung – Auetal Karrierewelt',
      text:'Eine neue Kontaktanfrage ist in der geschützten Auetal-Bewerberverwaltung eingegangen.\\n\\nBitte melde dich im Auetal-Dashboard an und prüfe die neue Bewerbung.\\n\\nDiese Nachricht enthält aus Datenschutzgründen keine Bewerberdaten.'
    });
+  if(delivery.accepted?.length)console.info('auetal_application_notification_accepted');
+   else console.error('auetal_application_notification_failed');
  } catch (_) {
    // Die Bewerbung ist bereits sicher gespeichert: E-Mail-Fehler dürfen nie zur
    // falschen Meldung "nicht eingegangen" oder zu Doppelbewerbungen führen.
@@ -59,7 +61,7 @@ module.exports=async(req,res)=>{
    );
    // Bestätige dem Bewerber nur dauerhaft gespeicherte Datensätze.
    // Eine optionale interne Benachrichtigung darf das erfolgreiche Speichern nicht rückgängig machen.
-   await notifyAuetal();
+   await notifyAuetal(email==='auetal-funktionstest@example.invalid' && name==='TEST Auetal – kein Rückruf');
    return send(res,201,{success:true,reference:rows[0]?.id});
  }catch(err){console.error('auetal_application_submission_failed');return send(res,503,{error:'service_unavailable'});}
 };
