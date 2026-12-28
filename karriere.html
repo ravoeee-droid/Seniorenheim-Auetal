@@ -17,22 +17,43 @@
   <link rel="preload" as="image" imagesrcset="assets/img/karriere/hero-team-800.webp 800w, assets/img/karriere/hero-team-1280.webp 1280w, assets/img/karriere/hero-team-1920.webp 1920w" imagesizes="100vw" fetchpriority="high" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/karriere.bundle.css" />
+<style>
+#jobFlow {scroll-margin-top:94px;}
+#jobFlow .flow-options {display:grid;grid-template-columns:1fr;gap:10px;border:none;}
+#jobFlow .flow-options button[data-answer] {
+ display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;
+ border-radius:14px;border:2px solid #fffaf3!important;background:#fffaf3!important;
+ color:#152920!important;padding:14px 16px!important;min-height:56px;cursor:pointer;font:600 16px/1.35 system-ui;
+}
+#jobFlow .flow-options button[data-answer] span {color:#991f35!important;font-size:23px;opacity:1;flex-shrink:0;}
+#jobFlow .flow-options button[data-answer]:is(:focus-visible,:hover) {background:#ffe5e8!important;outline:3px solid #ffc8ce;outline-offset:2px;}
+#jobFlow .choice-hint {font:500 15px/1.4 system-ui;margin:0 0 16px;color:#fff;}
+#jobFlow .flow-result-actions a {display:block;margin:10px 0;padding:14px;border-radius:12px;background:white;color:#1b332a!important;}
+@media(max-width:760px){
+ #jobFlow{padding:20px 16px!important;min-height:0!important;}
+ #jobFlow .flow-stage{min-height:0!important;}
+ #jobFlow .flow-stage h3{margin:8px 0 12px!important;font-size:26px!important;}
+ #jobFlow .flow-progress{margin:12px 0 18px!important;}
+ body.career-page .mobile-action a[href="#jobFlow"]{background:#971c36!important;color:white!important;}
+ body.career-page .mobile-action a[href^="tel"]{color:#1b332a!important;background:white!important;}
+}
+</style>
 </head>
 <body class="career-page" data-page="career">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   <header class="site-header site-header-dark" data-header>
     <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="25"/><path d="M20 43 32 16l12 27M25 34h14"/></svg></span><span class="brand-copy"><small>Seniorenheim</small><strong>AUETAL</strong></span></a>
-    <nav class="desktop-nav" aria-label="Karriere Navigation"><a href="#warum">Warum Auetal?</a><a href="#benefits">Dein Alltag</a><a href="#familie">Unsere Geschichte</a><a href="#jobs">Offene Stellen</a><a href="#jobmatch">Kennenlernen</a></nav>
-    <div class="header-actions"><a class="btn btn-small btn-light" href="#jobmatch">In 60 Sek. kennenlernen</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="mobileMenu" aria-expanded="false" data-menu-toggle><span></span><span></span></button></div>
-    <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile Karriere-Navigation" data-mobile-menu><a href="#warum">Warum Auetal?</a><a href="#benefits">Dein Alltag</a><a href="#familie">Unsere Geschichte</a><a href="#jobs">Offene Stellen</a><a href="#jobmatch">Kennenlernen</a></div>
+    <nav class="desktop-nav" aria-label="Karriere Navigation"><a href="#warum">Warum Auetal?</a><a href="#benefits">Dein Alltag</a><a href="#familie">Unsere Geschichte</a><a href="#jobs">Offene Stellen</a><a href="#jobFlow">Jetzt bewerben</a></nav>
+    <div class="header-actions"><a class="btn btn-small btn-light" href="#jobFlow">Jetzt bewerben</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="mobileMenu" aria-expanded="false" data-menu-toggle><span></span><span></span></button></div>
+    <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile Karriere-Navigation" data-mobile-menu><a href="#warum">Warum Auetal?</a><a href="#benefits">Dein Alltag</a><a href="#familie">Unsere Geschichte</a><a href="#jobs">Offene Stellen</a><a href="#jobFlow">Jetzt bewerben</a></div>
   </header>
 
   <main id="main">
     <section class="career-hero">
       <div class="career-hero-media image-shell" data-fallback="Auetal · echtes Team"><img src="assets/img/karriere/hero-team-1280.webp" srcset="assets/img/karriere/hero-team-800.webp 800w, assets/img/karriere/hero-team-1280.webp 1280w, assets/img/karriere/hero-team-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Pflegeteam des Seniorenheims Auetal" fetchpriority="high" decoding="async"/><div class="career-hero-overlay"></div></div>
       <div class="wrap career-hero-inner">
-        <div class="career-hero-copy reveal"><div class="career-signal"><i></i> Examinierte Pflegefachkräfte gesucht</div><p class="eyebrow light"><span></span> Pflegefachkräfte (m/w/d) · Kalefeld-Echte</p><h1>Du kümmerst dich um Menschen.<br><em>Wir sehen auch dich.</em></h1><p>Du bist examinierte Pflegefachkraft oder möchtest nach einer Pause zurück in den Beruf? Entdecke Auetal: ein familiengeführtes Haus, echte Unterstützung im Alltag und Menschen, die dich persönlich kennenlernen möchten.</p><div class="hero-actions"><a class="btn btn-light" href="#jobmatch">In 60 Sekunden kennenlernen <span>↓</span></a><a class="btn btn-ghost-light" href="#familie">Unsere Geschichte entdecken</a></div><ul class="hero-facts" aria-label="Drei Fakten über Auetal"><li>Familiengeführt in Kalefeld-Echte</li><li>Eigene Kinderkrippe Krabbelkäfer</li><li>Hospitation vor deiner Entscheidung</li></ul></div>
+        <div class="career-hero-copy reveal"><div class="career-signal"><i></i> Examinierte Pflegefachkräfte gesucht</div><p class="eyebrow light"><span></span> Pflegefachkräfte (m/w/d) · Kalefeld-Echte</p><h1>Du kümmerst dich um Menschen.<br><em>Wir sehen auch dich.</em></h1><p>Du bist examinierte Pflegefachkraft oder möchtest nach einer Pause zurück in den Beruf? Entdecke Auetal: ein familiengeführtes Haus, echte Unterstützung im Alltag und Menschen, die dich persönlich kennenlernen möchten.</p><div class="hero-actions"><a class="btn btn-light" href="#jobFlow">Kurzbewerbung starten <span>↓</span></a><a class="btn btn-ghost-light" href="#familie">Unsere Geschichte entdecken</a></div><ul class="hero-facts" aria-label="Drei Fakten über Auetal"><li>Familiengeführt in Kalefeld-Echte</li><li>Eigene Kinderkrippe Krabbelkäfer</li><li>Hospitation vor deiner Entscheidung</li></ul></div>
         <aside class="career-openings reveal delay-1"><small>Aktuell gesucht</small><strong>Examinierte Pflegefachkräfte (m/w/d)</strong><span>Haus Herrenwiese · Haus Clausberg · auch Wiedereinstieg</span><a href="#jobs">Offene Stellen ansehen →</a></aside>
       </div>
     </section>
@@ -129,7 +150,7 @@
             <div class="paper-to-people" aria-hidden="true"><span>Dokumentation</span><i>→</i><strong>Zeit für Menschen</strong></div>
           </article>
           <article class="life-benefit life-benefit-trust" data-premium-reveal>
-            <div class="life-benefit-no">06</div><div class="life-benefit-copy"><small>Bevor du kündigst</small><h3>Erst erleben. Dann entscheiden.</h3><p>Du kannst Auetal erst kennenlernen und eine Hospitation besprechen, bevor du dich für einen Wechsel entscheidest.</p><a class="btn btn-primary" href="#jobmatch">In 60 Sekunden kennenlernen <span>↓</span></a></div>
+            <div class="life-benefit-no">06</div><div class="life-benefit-copy"><small>Bevor du kündigst</small><h3>Erst erleben. Dann entscheiden.</h3><p>Du kannst Auetal erst kennenlernen und eine Hospitation besprechen, bevor du dich für einen Wechsel entscheidest.</p><a class="btn btn-primary" href="#jobFlow">Kurzbewerbung starten <span>↓</span></a></div>
             <div class="trust-stamp"><small>ERST KENNENLERNEN</small><strong>Probearbeiten</strong><span>statt Blindflug</span></div>
           </article>
         </div>
@@ -210,7 +231,7 @@
         </div>
         <div class="film-footer" data-premium-reveal>
           <p>Du bist examinierte Pflegefachkraft und möchtest uns persönlich kennenlernen? Wir freuen uns auf einen unverbindlichen ersten Kontakt. Ein Anschreiben ist dafür nicht nötig.</p>
-          <a href="#jobmatch">In 60 Sekunden kennenlernen <span aria-hidden="true">↓</span></a>
+          <a href="#jobFlow">Kurzbewerbung starten <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -248,7 +269,7 @@
         </div>
         <div class="teamstimmen-next" data-premium-reveal>
           <div><strong>Vielleicht erzählst du uns bald deine eigene Geschichte.</strong><span>Ein erster Besuch sagt oft mehr als hundert Versprechen.</span></div>
-          <a class="btn btn-primary" href="#jobmatch">In 60 Sekunden kennenlernen <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-primary" href="#jobFlow">Kurzbewerbung starten <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
@@ -296,11 +317,11 @@
     <section class="job-list-section section" id="jobs">
       <div class="wrap"><div class="section-heading split-heading reveal"><div><p class="eyebrow"><span></span> Aktuell gesucht</p><h2>Wo möchtest du<br><em>etwas bewegen?</em></h2></div><p>Unsere priorisierten Stellen für examinierte Pflegefachkräfte: Haus Clausberg im Tag- oder Nachtdienst und Haus Herrenwiese im Tagdienst. Auch über einen Wiedereinstieg können wir sprechen.</p></div>
         <div class="job-list">
-          <article class="job-row reveal"><span>01</span><div><h3>Examinierte Pflegefachkraft (m/w/d)</h3><p>Haus Clausberg · Tagdienst · Vollzeit · Demenzpflege</p></div><a href="#jobmatch" data-job="Pflegefachkraft Tagdienst">Kennenlernen →</a></article>
-          <article class="job-row reveal"><span>02</span><div><h3>Examinierte Pflegefachkraft (m/w/d)</h3><p>Haus Clausberg · Nachtdienst · gerontopsychiatrische Qualifikation willkommen, nicht Voraussetzung</p></div><a href="#jobmatch" data-job="Pflegefachkraft Nachtdienst">Kennenlernen →</a></article>
-          <article class="job-row reveal"><span>03</span><div><h3>Examinierte Pflegefachkraft (m/w/d)</h3><p>Haus Herrenwiese · Tagdienst · Vollzeit oder Teilzeit</p></div><a href="#jobmatch" data-job="Pflegefachkraft Herrenwiese">Kennenlernen →</a></article>
-          <article class="job-row reveal"><span>04</span><div><h3>Wiedereinstieg als Pflegefachkraft (m/w/d)</h3><p>Du bist examiniert und möchtest nach einer Pause zurück? Lass uns über deinen Einstieg sprechen.</p></div><a href="#jobmatch" data-job="Wiedereinstieg Pflegefachkraft">Kennenlernen →</a></article>
-          <article class="job-row reveal"><span>05</span><div><h3>Pflegefachkraft – initiativ kennenlernen</h3><p>Du bist examiniert und suchst ein anderes Arbeitsmodell? Wir sprechen gern über Möglichkeiten.</p></div><a href="#jobmatch" data-job="Pflegefachkraft – initiativ">Kennenlernen →</a></article>
+          <article class="job-row reveal"><span>01</span><div><h3>Examinierte Pflegefachkraft (m/w/d)</h3><p>Haus Clausberg · Tagdienst · Vollzeit · Demenzpflege</p></div><a href="#jobFlow" data-job="Pflegefachkraft Tagdienst">Jetzt bewerben →</a></article>
+          <article class="job-row reveal"><span>02</span><div><h3>Examinierte Pflegefachkraft (m/w/d)</h3><p>Haus Clausberg · Nachtdienst · gerontopsychiatrische Qualifikation willkommen, nicht Voraussetzung</p></div><a href="#jobFlow" data-job="Pflegefachkraft Nachtdienst">Jetzt bewerben →</a></article>
+          <article class="job-row reveal"><span>03</span><div><h3>Examinierte Pflegefachkraft (m/w/d)</h3><p>Haus Herrenwiese · Tagdienst · Vollzeit oder Teilzeit</p></div><a href="#jobFlow" data-job="Pflegefachkraft Herrenwiese">Jetzt bewerben →</a></article>
+          <article class="job-row reveal"><span>04</span><div><h3>Wiedereinstieg als Pflegefachkraft (m/w/d)</h3><p>Du bist examiniert und möchtest nach einer Pause zurück? Lass uns über deinen Einstieg sprechen.</p></div><a href="#jobFlow" data-job="Wiedereinstieg Pflegefachkraft">Jetzt bewerben →</a></article>
+          <article class="job-row reveal"><span>05</span><div><h3>Pflegefachkraft – initiativ kennenlernen</h3><p>Du bist examiniert und suchst ein anderes Arbeitsmodell? Wir sprechen gern über Möglichkeiten.</p></div><a href="#jobFlow" data-job="Pflegefachkraft – initiativ">Jetzt bewerben →</a></article>
         </div>
       </div>
     </section>
@@ -316,10 +337,11 @@
   </main>
 
   <footer class="site-footer site-footer-dark"><div class="wrap footer-grid"><div class="brand footer-brand"><span class="brand-mark"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="25"/><path d="M20 43 32 16l12 27M25 34h14"/></svg></span><span class="brand-copy"><small>Seniorenheim</small><strong>AUETAL</strong></span></div><p>Seniorenheim Auetal · Familiengeführt in Kalefeld-Echte. Die konkreten Arbeitsbedingungen klären wir persönlich.</p><div class="footer-links"><a href="index.html">Startseite</a><a href="https://seniorenheim-auetal.de/jobs/" target="_blank" rel="noopener noreferrer">Weitere Stellen</a><a href="https://seniorenheim-auetal.de/virtueller-rundgang/" target="_blank" rel="noopener noreferrer">Virtueller Rundgang</a><a href="https://seniorenheim-auetal.de/barrierefreiheit/" target="_blank" rel="noopener noreferrer">Barrierefreiheit</a><a href="https://seniorenheim-auetal.de/impressum/">Impressum</a><a href="https://seniorenheim-auetal.de/datenschutz/">Datenschutz</a></div></div></footer>
-  <div class="mobile-action dark"><a href="#jobmatch">Kennenlernen</a><a href="tel:+49555399430">Anrufen</a></div>
-  <script src="assets/app.js"></script><script src="assets/jobmatch.js"></script>
+  <div class="mobile-action dark"><a href="#jobFlow">Jetzt bewerben</a><a href="tel:+49555399430">Anrufen</a></div>
+  <script src="assets/app.js"></script><script src="assets/jobmatch.js?v=20261228"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
   <script src="assets/premium.js"></script>
   <script src="assets/auetal-video-preview.js"></script>
 </body>
 </html>
+
